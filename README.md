@@ -136,13 +136,18 @@ stehen in der Variablenübersicht.
 
 ## Start (Webserver)
 
+Die Docker-Vorlage wählt das Webserver-Overlay über `COMPOSE_FILE`. In einer
+bestehenden Server-`.env` einmalig `COMPOSE_FILE=compose.yaml:compose.webserver.yaml`
+setzen. Anschließend im Projektordner starten.
+
 ```bash
-docker compose -f compose.yaml -f compose.webserver.yaml config --quiet
-docker compose -f compose.yaml -f compose.webserver.yaml up --build -d
+docker compose config --quiet
+docker compose up --build
 ```
 
-Dashboard: <https://kraftwerk.fluxo.io>. Das Overlay wird ausdrücklich gewählt;
-`compose.yaml` allein veröffentlicht keinen Hostport. Ein automatisches Override gibt es nicht mehr.
+Im Hintergrund starten mit `docker compose up --build -d`.
+
+Dashboard: <https://kraftwerk.fluxo.io>.
 
 Das externe Netz `REVERSE_PROXY_NETWORK` muss bestehen. Der Proxy erreicht den
 Webdienst über `kraftwerk-web:8000`. `CANONICAL_ORIGIN` ist standardmäßig
@@ -292,7 +297,7 @@ Aktionsmeldungen verwenden `@fluxo/web-ui` 1.0.2. Dash liefert Text, Kategorie u
 
 `npm --prefix frontend ci && npm --prefix frontend run build` erzeugt Hashassets und Manifest. Öffentliche Jinja-Seiten und Dash verwenden denselben geprüften Manifest-Lookup. Die Factory akzeptiert Settings/AuthSettings und einen injizierten API-Transport; der Gunicorn-Einstieg ist `solarbank_dashboard.wsgi:server`.
 
-Vor dem Upgrade sämtliche Start-/Deploymentaufrufe um das gewünschte Overlay ergänzen. Compose-Name und drei Minuten Stopfrist bleiben erhalten. Lokale Datenpfade und Rechte folgen der oben beschriebenen Einrichtung; der Collectorcache ist flüchtig. Für die gemeinsame Anmeldung gilt zusätzlich die unten beschriebene Auth-Migration.
+Vor dem Upgrade die Compose-Dateiauswahl der Server-`.env` wie unter [Start (Webserver)](#start-webserver) setzen. Compose-Name und drei Minuten Stopfrist bleiben erhalten. Lokale Datenpfade und Rechte folgen der oben beschriebenen Einrichtung; der Collectorcache ist flüchtig. Für die gemeinsame Anmeldung gilt zusätzlich die unten beschriebene Auth-Migration.
 
 ### Gemeinsame Prüfungen
 
