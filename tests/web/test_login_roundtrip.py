@@ -173,6 +173,7 @@ def test_https_proxy_cookie_and_csrf_with_real_api(api):
     }
     opts = {"base_url": "https://kraftwerk.example.test", "headers": headers}
     form = client.get("/login", **opts)
+    assert form.headers["Referrer-Policy"] == "same-origin"
     cookie = form.headers["Set-Cookie"]
     assert cookie.startswith("__Host-solarbank_session=")
     assert "Secure" in cookie and "HttpOnly" in cookie and "SameSite=Lax" in cookie
